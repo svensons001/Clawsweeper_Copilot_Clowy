@@ -6,10 +6,7 @@ This repository documents and tests a human-gated workflow connecting GitHub Iss
 
 The workflow is designed to be extensible beyond human-initiated steps: additional non-human actors and system-to-system interactions can be connected through explicit, event-driven interfaces and narrowly scoped permissions. Such integrations remain subject to the same approval, audit, and safety boundaries; extensibility does not mean they are already implemented or authorized by default.
 
-### Applying this workflow to other repositories
-
-This repository is the reference implementation; adding a repo here does **not** automatically install or enable the workflow elsewhere. For each target repository, install the two workflow files (or later switch to a centrally maintained reusable workflow), configure its own `COPILOT_DISPATCH_TOKEN` secret, authorize Copilot for that repository, enable GitHub Actions PR creation, and create/retain the `copilot-ready` label. Then run a harmless test issue and verify assignment plus the receipt PR before using it for real work. Keep access repository-scoped and review each target repo's effective organization Actions policy. ClawSweeper's GitHub App/review configuration is a separate rollout and must also include each target repository.
-
+**Rollout to other repositories:** [Step-by-step setup guide](docs/rollout-to-other-repositories.md)
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
