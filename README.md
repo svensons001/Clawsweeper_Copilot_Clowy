@@ -1,6 +1,6 @@
 # ClawSweeper + Copilot + Clowy (OpenClaw)
 
-This public project log explores a safe workflow connecting ClawSweeper, GitHub Copilot, and Clowy running in OpenClaw.
+This project log explores a safe workflow connecting ClawSweeper, GitHub Copilot, and Clowy running in OpenClaw.
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
@@ -15,11 +15,13 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 - Verified a local ClawSweeper webhook receiver behind a Cloudflare Tunnel. Local/public health checks, a signed ping, and a GitHub `installation.created` delivery returned successful responses (HTTP 202).
 - Enabled the local worker as a user systemd service with loopback binding, restart-on-failure, and boot enablement.
 - Added a credential-free runbook covering GitHub App setup, least privilege, tunnel/worker operation, verification, triage, Copilot delegation boundaries, and recovery.
+- Added the repository label `copilot-ready` as a proposed human-approval gate; it does not launch Copilot by itself.
 
 ### Not implemented / unverified
 - Copilot plan entitlement and per-repository authorization remain unverified.
-- No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested.
-- Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility for the chosen pilot before implementation.
+- The repository reports Copilot automations enabled, but repo-scoped automation list/create calls returned HTTP 404; the cause is inconclusive and no automation was created.
+- No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested. The `copilot-ready` label currently has no execution effect.
+- Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility and the supported creation surface before implementation.
 - The local Wrangler worker is not a production Cloudflare deployment; local scheduled triggers do not run automatically.
 
 ## Operating principles
