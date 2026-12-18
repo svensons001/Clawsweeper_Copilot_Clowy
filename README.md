@@ -4,6 +4,15 @@ This repository documents and tests a human-gated workflow connecting GitHub Iss
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
+## Components and agent roles
+
+- **ClawSweeper (local/offline service):** self-hosted review and maintenance bot. It ingests GitHub events and scheduled candidates, maintains review records, and applies policy gates. Model-backed review is proposal-only; GitHub writes happen only in a separate guarded lane.
+- **Clowy (OpenClaw):** coordinating assistant that reviews evidence, triages findings, and routes only human-approved, bounded work. Clowy does not replace ClawSweeper policy or authorize merges.
+- **GitHub Copilot coding agent:** optional implementation agent for an approved issue; its implementation PR is separate from the dispatch receipt and requires human review.
+- **Human maintainer:** owns approval, scope, review, and merge decisions.
+
+The local ClawSweeper webhook receiver, ClawSweeper review engine, Clowy, and GitHub Actions dispatch are distinct components. A successful signed webhook ping proves only receiver availability, not Copilot dispatch or implementation quality.
+
 ## What the repository currently does
 
 When a human with repository write access adds the `copilot-ready` label to an open issue:
@@ -19,7 +28,7 @@ The dispatch receipt means **assignment was confirmed**, not that implementation
 
 - Issue [#9](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/issues/9) exercised the `copilot-ready` flow.
 - Copilot assignment was confirmed; the reporter automatically opened draft PR [#11](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/11).
-- Copilot's separate response is in draft PR [#10](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/10).
+- Copilot's separate response PR [#10](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/10) was closed after confirming it contained no code changes.
 - The test requested no code, configuration, permission, or secret changes. The implementation and receipt PRs still require human review.
 
 ## Per-repository setup required
