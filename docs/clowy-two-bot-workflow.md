@@ -81,3 +81,7 @@ This is an event-gated rollout procedure, not a claim that Copilot automation is
 - The Copilot repository configuration reports automations enabled. The repository is public; GitHub documents Copilot automations as available only to private/internal repositories, so this pilot may be ineligible. The `copilot-ready` label exists.
 - Repository-scoped Copilot automation listing and creation both returned HTTP 404. Public visibility is a plausible eligibility reason given GitHub's documented private/internal restriction, but the response is inconclusive. No Copilot automation was created or tested; entitlement and the exact cause of the 404 remain unverified.
 - No credentials, private key material, private hostnames, or private network addresses are recorded here.
+
+## License and attribution
+
+See [LICENSE](../LICENSE). The original workflow material is offered under PolyForm Noncommercial 1.0.0 with the required attribution to Sven Hotzkow. Third-party material remains under its own terms.

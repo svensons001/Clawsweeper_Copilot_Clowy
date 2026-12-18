@@ -57,3 +57,15 @@ Continue evaluating a ClawSweeper + GitHub Copilot + Clowy workflow, recording v
 1. Use a private/internal pilot repository for Copilot Automations, or decide separately whether to change this repository's visibility.
 2. Recheck Copilot entitlement and repo automation access for the eligible repo.
 3. Configure the event-gated automation, then run a deliberately approved low-risk issue through task → PR → checks → human review before calling it operational.
+
+
+## 2026-12-18 — PolyForm Noncommercial attribution
+
+### Verified work
+- Confirmed the repository has no existing LICENSE/COPYING file or README license claim; GitHub lists `svensons001` as its sole repository contributor.
+- Added the official PolyForm Noncommercial License 1.0.0 text with the required notice `Copyright (c) 2026 Sven Hotzkow`.
+- Updated README and runbook to identify the license and keep third-party material under its own terms.
+
+### Limits
+- This is a documentation-only repository; the license notice is scoped to the original material offered by this repository and does not establish rights over third-party materials.
+- The change is in Draft PR #2 and is not merged.

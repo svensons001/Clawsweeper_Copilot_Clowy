@@ -30,3 +30,11 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 - Keep repository scope least-privilege; do not install an App on all repositories by default.
 - Never claim automation is live until a real end-to-end test has verified it.
 - Preserve human approval, review, and merge control.
+
+## License and attribution
+
+The original workflow and documentation in this repository are offered under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+Required Notice: Copyright (c) 2026 Sven Hotzkow.
+
+Third-party material remains under its own applicable terms. The license does not revoke permissions previously granted for earlier distributions.
