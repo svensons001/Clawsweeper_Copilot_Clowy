@@ -69,3 +69,23 @@ Continue evaluating a ClawSweeper + GitHub Copilot + Clowy workflow, recording v
 ### Limits
 - This is a documentation-only repository; the license notice is scoped to the original material offered by this repository and does not establish rights over third-party materials.
 - The change is in Draft PR #2 and is not merged.
+
+## 2026-12-18 — GitHub Actions dispatch and Copilot smoke test
+
+### Verified work
+- Installed Wrangler 4.176.0 on the host. A temporary Worker dry-run build passed. Installed the ClawSweeper checkout's pinned pnpm 12.15.0 via Corepack and restored the locked dependencies, including pako 3.0.2. The ClawSweeper dashboard Worker dry-run build passed.
+- Implemented the public-repository dispatch workflow in [PR #3](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/3), now merged. It checks the human approver's repository permission, live issue state/label, and current/historical Copilot assignments. Ten simulated API cases passed.
+- Verified that the first [Actions run](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/actions/runs/50220870935) failed explicitly because the required Actions secret was missing.
+- The owner created a 30-day, repository-scoped GitHub user token and stored it in the repository's `COPILOT_DISPATCH_TOKEN` Actions secret. Its presence was verified without reading the token value.
+- Re-ran the failed job for the approved [test issue #4](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/issues/4). GitHub assigned Copilot, and Copilot produced [PR #5](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/5), linked to the issue. Verified that the PR changes only README.md, matching the test task. It is still open as a draft.
+- The assignment job incorrectly reported failure because GitHub returned the bot as `login: Copilot`, `type: Bot`, whereas the assignment request uses `copilot-swe-agent[bot]`. [PR #6](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/6) fixes response and duplicate-detection matching for both identities. Six additional simulated cases passed; PR #6 is now merged.
+
+### Clowy follow-up (reported by the operator)
+- Clowy inspected PR #5 and #6 and attempted to save a monitoring automation before starting the next harmless test.
+- The first attempt created a plan without a valid slot assignment; OpenClaw rejected the job association. The second attempt used the returned slot ID but its invocation code contained a syntax error.
+- Clowy reported no active monitoring job. Its report is not an independently verified OpenClaw runtime trace. No successful retry has been established.
+
+### Next steps
+1. Repair or reuse the existing Clowy automation plan, associate the job using the returned valid slot ID, and confirm the stored job is active before claiming monitoring is running.
+2. With PR #6 merged, run one explicitly approved low-risk follow-up issue. Verify the corrected Actions run succeeds, Copilot is assigned exactly once, and the linked PR matches the approved scope.
+3. Review the test PRs and retain human merge control. The original issue-to-PR delegation is verified; the patched workflow's live result and Clowy's scheduled monitoring remain outstanding.

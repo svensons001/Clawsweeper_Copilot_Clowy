@@ -1,6 +1,6 @@
 # Clowy + ClawSweeper + Copilot: installation and operating workflow
 
-This is a credential-free runbook. It distinguishes the verified webhook receiver from the proposed Copilot issue-to-PR automation; do not describe the latter as live until its end-to-end test passes.
+This credential-free runbook records the verified webhook receiver and the tested GitHub Actions issue-to-PR dispatch. Native Copilot Automations and Clowy's scheduled monitoring have separate status.
 
 ## Components and authority
 
@@ -46,17 +46,17 @@ Use this only when intentionally hosting the receiver locally.
 
 ## 3. Clowy triage and Copilot delegation
 
-This is an event-gated rollout procedure, not a claim that Copilot automation is currently live.
+This procedure governs maintainer-approved Copilot delegation. The public pilot uses GitHub Actions and the issue assignment API.
 
 1. A detector reports an exact repository, commit/run link, failed check, concise evidence, and reproduction steps. Exclude secrets and unrelated logs.
 2. Clowy classifies the issue as actionable, duplicate, needs-maintainer-input, or not actionable and cites source links.
-3. A human maintainer approves the exact issue, then applies the repository label `copilot-ready`. Treat applying that label as the explicit start authorization; the label by itself does not run Copilot.
-4. The intended Copilot automation is a shared, repository-scoped event automation:
+3. A human maintainer approves the exact issue, then applies the repository label `copilot-ready`. Treat applying that label as the explicit start authorization for the installed dispatch workflow.
+4. The original native Copilot automation design was a shared, repository-scoped event automation:
    - trigger only when an **issue** receives the `copilot-ready` label (`issue_labeled`, query `is:issue`);
    - require the event actor to have repository write permission;
    - keep writes limited to the triggering issue/task where the platform supports trigger-scoped writes;
    - keep Copilot-generated events from recursively triggering this automation.
-5. Check Copilot entitlement, repository authorization, and the supported creation surface before enabling the automation. GitHub's [Copilot automation documentation](https://docs.github.com/en/copilot/concepts/agents/coding-agent/copilot-automations) says automations are available only in private and internal repositories. This pilot repository is currently public, so it may be ineligible; the repository setting nevertheless reported automations enabled. The tested repository-scoped automation list and create API calls returned `404 not found`, which is consistent with an eligibility/access limitation but does not identify the exact cause. No automation was created. The `copilot-ready` label therefore currently has no execution effect. Do not claim this flow is live, change repository visibility, or create a test issue to probe it without a separate owner decision.
+5. Check Copilot entitlement, repository authorization, and the supported creation surface before enabling the automation. GitHub's [Copilot automation documentation](https://docs.github.com/en/copilot/concepts/agents/coding-agent/copilot-automations) says automations are available only in private and internal repositories. This pilot repository is currently public, so it may be ineligible; the repository setting nevertheless reported automations enabled. The tested repository-scoped automation list and create API calls returned `404 not found`, which is consistent with an eligibility/access limitation but does not identify the exact cause. No native Copilot automation was created. The public-repository Actions workflow described below provides the verified assignment path.
 6. If the automation can be created, give it a bounded prompt: handle only the triggering issue; make the smallest relevant change; add/run appropriate tests; open a linked PR. Stop and report instead of changing code when the request is ambiguous, security-sensitive, privileged, destructive, or concerns credentials, permissions, or deployment. Never add/expose secrets, change permissions, deploy, merge, or enable auto-merge.
 7. Clowy checks issue linkage, scope, test evidence, and risks. A human reviews the diff and checks and decides whether to merge.
 8. Verify the run/task appears in Copilot's automation history, then verify the linked PR and checks separately. A configured trigger or a created task alone is not proof of a successful end-to-end flow.
@@ -70,7 +70,11 @@ The [issue assignment API](https://docs.github.com/en/copilot/how-tos/use-copilo
 3. Review the [dispatch workflow](../.github/workflows/copilot-dispatch.yml) and merge it into the default branch. The workflow listens only for the existing `copilot-ready` issue label, checks the human actor's write permission, checks that the issue is open and still labeled, and checks current and historical Copilot assignment before sending the API request.
 4. Choose one harmless test issue and have a maintainer apply the label. Confirm the Actions run, Copilot assignment, linked PR and checks. The workflow does not merge or deploy.
 
-The workflow is a proposed alternative to native Copilot Automations. Its eligibility, repository secret and issue-to-PR behavior still need live verification.
+The public-repository workflow is merged. A live test with the repository secret assigned Copilot to [issue #4](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/issues/4) and produced [PR #5](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/5). The original run incorrectly reported failure because GitHub returned the bot login as `Copilot` with type `Bot`. [PR #6](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/6) corrected both confirmation and duplicate detection, and is merged. Verify a fresh approved issue on the corrected workflow before recording a successful Actions completion.
+
+### Clowy monitoring job recovery
+
+Clowy reported that creating an automation plan without a valid slot assignment was rejected; a retry with the returned slot ID failed due to a syntax error in the tool invocation. No active monitoring job was reported. Reuse the existing plan if it is valid, obtain its actual slot ID from OpenClaw, correct the invocation, and verify that the persisted job is active. Record the automation identifier and supported status, then verify one real execution. The monitoring job should watch the approved test issue and related PRs, report status and leave merge decisions to the maintainer.
 
 ## Acceptance checklist
 
@@ -80,7 +84,9 @@ The workflow is a proposed alternative to native Copilot Automations. Its eligib
 - [ ] The same protected secret is configured on both sides.
 - [ ] Signed ping and real GitHub delivery receive the expected response.
 - [ ] Worker restarts after failure/reboot, remains loopback-bound, and tunnel routes only intended traffic.
-- [ ] Copilot plan and repository authorization are confirmed, and the repo is private/internal for Copilot Automations.
+- [x] Copilot user-token access to the public pilot is verified by an actual issue assignment and linked PR.
+- [ ] Corrected Actions dispatch completes successfully in a new live test.
+- [ ] Clowy monitoring job is persisted, active and verified by a real execution.
 - [ ] Dispatch is explicitly approved, scoped, and duplicate-safe.
 - [ ] Every PR remains subject to human review and merge.
 
@@ -88,9 +94,9 @@ The workflow is a proposed alternative to native Copilot Automations. Its eligib
 
 - A local ClawSweeper worker was started on loopback behind an existing tunnel and supervised with user systemd, restart-on-failure, and boot enablement.
 - Local/public health checks and a signed ping succeeded; GitHub `installation.created` was accepted with HTTP 202.
-- This verifies receiver connectivity at test time; it does not establish a production Cloudflare deployment or an implemented Copilot issue-to-PR flow.
+- This verifies receiver connectivity at test time; it remains a local development receiver.
 - The Copilot repository configuration reports automations enabled. The repository is public; GitHub documents Copilot automations as available only to private/internal repositories, so this pilot may be ineligible. The `copilot-ready` label exists.
-- Repository-scoped Copilot automation listing and creation both returned HTTP 404. Public visibility is a plausible eligibility reason given GitHub's documented private/internal restriction, but the response is inconclusive. No Copilot automation was created or tested; entitlement and the exact cause of the 404 remain unverified.
+- Repository-scoped Copilot automation listing and creation both returned HTTP 404. Public visibility is a plausible eligibility reason given GitHub's documented private/internal restriction, but the response is inconclusive. No native Copilot automation was created. The public Actions dispatch subsequently proved Copilot access and generated a linked PR; the precise cause of the earlier native API 404 remains unverified.
 - No credentials, private key material, private hostnames, or private network addresses are recorded here.
 
 ## License and attribution
