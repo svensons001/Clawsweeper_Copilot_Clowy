@@ -53,7 +53,13 @@ jobs:
                   raise SystemExit("GitHub API connection failed.") from None
 
           def is_copilot(actor):
-              return (actor or {}).get("login", "").lower().removesuffix("[bot]") == BOT.removesuffix("[bot]")
+              actor = actor or {}
+              login = actor.get("login", "").lower().removesuffix("[bot]")
+              # GitHub's REST assignment response exposes the Copilot bot
+              # as "Copilot", even when the request uses copilot-swe-agent[bot].
+              return login == BOT.removesuffix("[bot]") or (
+                  login == "copilot" and actor.get("type") == "Bot"
+              )
 
           def skip(reason):
               print("Skipped: " + reason)
