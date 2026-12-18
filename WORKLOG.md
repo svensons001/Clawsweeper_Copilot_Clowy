@@ -42,8 +42,9 @@ Continue evaluating a ClawSweeper + GitHub Copilot + Clowy workflow, recording v
 ## 2026-12-18 — Event-gated Copilot workflow investigation
 
 ### Verified work
-- Confirmed the private pilot repository is reachable and its Copilot repository configuration reports automations enabled.
+- Confirmed the public pilot repository is reachable and its Copilot repository configuration reports automations enabled.
 - Created the repository label `copilot-ready` as an explicit approval gate; the label alone has no behavior until an automation is attached.
+- GitHub's Copilot automation documentation limits automations to private/internal repositories; the public pilot may therefore be ineligible. This is a plausible, not definitive, explanation for the 404 response.
 - Proposed a shared Copilot automation triggered only when an issue is labeled `copilot-ready`, with event-actor write permission required, Copilot-trigger recursion disabled, and no merge/deployment/secret/permission changes in its task boundaries.
 - Updated the operating procedure to require a bounded implementation, relevant tests, a linked PR, and human review/merge.
 
@@ -53,6 +54,6 @@ Continue evaluating a ClawSweeper + GitHub Copilot + Clowy workflow, recording v
 - No test issue was created, no task was dispatched, and no secrets or private key material were written to the repository.
 
 ### Next steps
-1. Check the GitHub Copilot automation creation surface for this repository and account.
-2. If available, configure the event-gated automation exactly as documented and verify its saved configuration.
-3. Run a deliberately approved, low-risk issue through the complete task → PR → checks → human review flow before calling the workflow operational.
+1. Use a private/internal pilot repository for Copilot Automations, or decide separately whether to change this repository's visibility.
+2. Recheck Copilot entitlement and repo automation access for the eligible repo.
+3. Configure the event-gated automation, then run a deliberately approved low-risk issue through task → PR → checks → human review before calling it operational.

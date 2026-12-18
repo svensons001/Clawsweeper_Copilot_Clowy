@@ -56,7 +56,7 @@ This is an event-gated rollout procedure, not a claim that Copilot automation is
    - require the event actor to have repository write permission;
    - keep writes limited to the triggering issue/task where the platform supports trigger-scoped writes;
    - keep Copilot-generated events from recursively triggering this automation.
-5. Check Copilot entitlement, repository authorization, and the supported creation surface before enabling the automation. The repository setting reported automations enabled, but the tested repository-scoped automation list and create API calls returned `404 not found`. That response does not identify whether the cause is preview availability, entitlement, or authorization. No automation was created. The `copilot-ready` label therefore currently has no execution effect. Do not claim this flow is live or create a test issue to probe it.
+5. Check Copilot entitlement, repository authorization, and the supported creation surface before enabling the automation. GitHub's [Copilot automation documentation](https://docs.github.com/en/copilot/concepts/agents/coding-agent/copilot-automations) says automations are available only in private and internal repositories. This pilot repository is currently public, so it may be ineligible; the repository setting nevertheless reported automations enabled. The tested repository-scoped automation list and create API calls returned `404 not found`, which is consistent with an eligibility/access limitation but does not identify the exact cause. No automation was created. The `copilot-ready` label therefore currently has no execution effect. Do not claim this flow is live, change repository visibility, or create a test issue to probe it without a separate owner decision.
 6. If the automation can be created, give it a bounded prompt: handle only the triggering issue; make the smallest relevant change; add/run appropriate tests; open a linked PR. Stop and report instead of changing code when the request is ambiguous, security-sensitive, privileged, destructive, or concerns credentials, permissions, or deployment. Never add/expose secrets, change permissions, deploy, merge, or enable auto-merge.
 7. Clowy checks issue linkage, scope, test evidence, and risks. A human reviews the diff and checks and decides whether to merge.
 8. Verify the run/task appears in Copilot's automation history, then verify the linked PR and checks separately. A configured trigger or a created task alone is not proof of a successful end-to-end flow.
@@ -69,7 +69,7 @@ This is an event-gated rollout procedure, not a claim that Copilot automation is
 - [ ] The same protected secret is configured on both sides.
 - [ ] Signed ping and real GitHub delivery receive the expected response.
 - [ ] Worker restarts after failure/reboot, remains loopback-bound, and tunnel routes only intended traffic.
-- [ ] Copilot plan, visibility, and repository authorization are confirmed.
+- [ ] Copilot plan and repository authorization are confirmed, and the repo is private/internal for Copilot Automations.
 - [ ] Dispatch is explicitly approved, scoped, and duplicate-safe.
 - [ ] Every PR remains subject to human review and merge.
 
@@ -78,6 +78,6 @@ This is an event-gated rollout procedure, not a claim that Copilot automation is
 - A local ClawSweeper worker was started on loopback behind an existing tunnel and supervised with user systemd, restart-on-failure, and boot enablement.
 - Local/public health checks and a signed ping succeeded; GitHub `installation.created` was accepted with HTTP 202.
 - This verifies receiver connectivity at test time; it does not establish a production Cloudflare deployment or an implemented Copilot issue-to-PR flow.
-- The Copilot repository configuration reports automations enabled. The repository is private, and the `copilot-ready` label exists.
-- Repository-scoped Copilot automation listing and creation both returned HTTP 404. No Copilot automation was created or tested; entitlement and the exact cause of the 404 remain unverified.
+- The Copilot repository configuration reports automations enabled. The repository is public; GitHub documents Copilot automations as available only to private/internal repositories, so this pilot may be ineligible. The `copilot-ready` label exists.
+- Repository-scoped Copilot automation listing and creation both returned HTTP 404. Public visibility is a plausible eligibility reason given GitHub's documented private/internal restriction, but the response is inconclusive. No Copilot automation was created or tested; entitlement and the exact cause of the 404 remain unverified.
 - No credentials, private key material, private hostnames, or private network addresses are recorded here.

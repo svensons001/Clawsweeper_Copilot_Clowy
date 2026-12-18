@@ -1,6 +1,6 @@
 # ClawSweeper + Copilot + Clowy (OpenClaw)
 
-This project log explores a safe workflow connecting ClawSweeper, GitHub Copilot, and Clowy running in OpenClaw.
+This public project log explores a safe workflow connecting ClawSweeper, GitHub Copilot, and Clowy running in OpenClaw.
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
@@ -19,7 +19,7 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 
 ### Not implemented / unverified
 - Copilot plan entitlement and per-repository authorization remain unverified.
-- The repository reports Copilot automations enabled, but repo-scoped automation list/create calls returned HTTP 404; the cause is inconclusive and no automation was created.
+- This repository is public; GitHub documents Copilot Automations as available only for private/internal repositories, so the pilot may be ineligible. Repo-scoped automation list/create calls returned HTTP 404; no automation was created.
 - No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested. The `copilot-ready` label currently has no execution effect.
 - Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility and the supported creation surface before implementation.
 - The local Wrangler worker is not a production Cloudflare deployment; local scheduled triggers do not run automatically.
