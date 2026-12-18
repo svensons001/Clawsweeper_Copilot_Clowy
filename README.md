@@ -1,5 +1,7 @@
 # ClawSweeper + Copilot + Clowy (OpenClaw)
 
+<p align="center"><img src="docs/assets/clawsweeper-logo.png" alt="ClawSweeper logo" width="120"></p>
+
 This repository documents and tests a human-gated workflow connecting GitHub Issues, GitHub Copilot coding agent, and Clowy running in OpenClaw.
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
@@ -59,3 +61,5 @@ Never commit credentials, private keys, tokens, private source, or raw conversat
 Required Notice: Copyright (c) 2026 Sven Hotzkow.
 
 Third-party material remains under its own applicable terms.
+
+Made with [OpenClaw](https://openclaw.ai)
