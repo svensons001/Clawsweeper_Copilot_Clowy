@@ -59,3 +59,5 @@ Never commit credentials, private keys, tokens, private source, or raw conversat
 Required Notice: Copyright (c) 2026 Sven Hotzkow.
 
 Third-party material remains under its own applicable terms.
+
+Made with [OpenClaw](https://openclaw.ai)
