@@ -15,11 +15,13 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 - Verified a local ClawSweeper webhook receiver behind a Cloudflare Tunnel. Local/public health checks, a signed ping, and a GitHub `installation.created` delivery returned successful responses (HTTP 202).
 - Enabled the local worker as a user systemd service with loopback binding, restart-on-failure, and boot enablement.
 - Added a credential-free runbook covering GitHub App setup, least privilege, tunnel/worker operation, verification, triage, Copilot delegation boundaries, and recovery.
+- Added the repository label `copilot-ready` as a proposed human-approval gate; it does not launch Copilot by itself.
 
 ### Not implemented / unverified
 - Copilot plan entitlement and per-repository authorization remain unverified.
-- No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested.
-- Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility for the chosen pilot before implementation.
+- This repository is public; GitHub documents Copilot Automations as available only for private/internal repositories, so the pilot may be ineligible. Repo-scoped automation list/create calls returned HTTP 404; no automation was created.
+- No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested. The `copilot-ready` label currently has no execution effect.
+- Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility and the supported creation surface before implementation.
 - The local Wrangler worker is not a production Cloudflare deployment; local scheduled triggers do not run automatically.
 
 ## Operating principles
@@ -28,3 +30,11 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 - Keep repository scope least-privilege; do not install an App on all repositories by default.
 - Never claim automation is live until a real end-to-end test has verified it.
 - Preserve human approval, review, and merge control.
+
+## License and attribution
+
+The original workflow and documentation in this repository are offered under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+Required Notice: Copyright (c) 2026 Sven Hotzkow.
+
+Third-party material remains under its own applicable terms. The license does not revoke permissions previously granted for earlier distributions.
