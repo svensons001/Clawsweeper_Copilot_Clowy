@@ -16,11 +16,12 @@ Detect repository errors, let Clowy triage evidence-backed findings, and route e
 - Enabled the local worker as a user systemd service with loopback binding, restart-on-failure, and boot enablement.
 - Added a credential-free runbook covering GitHub App setup, least privilege, tunnel/worker operation, verification, triage, Copilot delegation boundaries, and recovery.
 - Added the repository label `copilot-ready` as a proposed human-approval gate; it does not launch Copilot by itself.
+- Added a proposed GitHub Actions dispatch workflow for public repositories. It assigns an approved issue to Copilot through the issues API after checking the label, the approver's repository permission and assignment history.
 
 ### Not implemented / unverified
 - Copilot plan entitlement and per-repository authorization remain unverified.
 - This repository is public; GitHub documents Copilot Automations as available only for private/internal repositories, so the pilot may be ineligible. Repo-scoped automation list/create calls returned HTTP 404; no automation was created.
-- No Copilot dispatch workflow or end-to-end issue-to-PR automation is enabled or tested. The `copilot-ready` label currently has no execution effect.
+- The GitHub Actions dispatch requires the repository secret `COPILOT_DISPATCH_TOKEN`, Copilot eligibility, and an end-to-end test. Until enabled and verified, the `copilot-ready` label has no proven execution effect.
 - Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility and the supported creation surface before implementation.
 - The local Wrangler worker is not a production Cloudflare deployment; local scheduled triggers do not run automatically.
 

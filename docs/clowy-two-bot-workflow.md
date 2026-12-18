@@ -61,6 +61,17 @@ This is an event-gated rollout procedure, not a claim that Copilot automation is
 7. Clowy checks issue linkage, scope, test evidence, and risks. A human reviews the diff and checks and decides whether to merge.
 8. Verify the run/task appears in Copilot's automation history, then verify the linked PR and checks separately. A configured trigger or a created task alone is not proof of a successful end-to-end flow.
 
+### Public repository dispatch through GitHub Actions
+
+The [issue assignment API](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api#using-the-issues-api) provides a path for public repositories when Copilot cloud agent is available for the repository and authenticated user.
+
+1. Verify Copilot appears in the repository's assignable actors using the documented GraphQL `suggestedActors` query.
+2. Create a fine-grained personal access token for this repository only. GitHub documents read access to metadata and read/write access to Actions, contents, issues and pull requests for Copilot issue assignment. Save the user token as the Actions repository secret `COPILOT_DISPATCH_TOKEN`; an App installation token is not a user token.
+3. Review the [dispatch workflow](../.github/workflows/copilot-dispatch.yml) and merge it into the default branch. The workflow listens only for the existing `copilot-ready` issue label, checks the human actor's write permission, checks that the issue is open and still labeled, and checks current and historical Copilot assignment before sending the API request.
+4. Choose one harmless test issue and have a maintainer apply the label. Confirm the Actions run, Copilot assignment, linked PR and checks. The workflow does not merge or deploy.
+
+The workflow is a proposed alternative to native Copilot Automations. Its eligibility, repository secret and issue-to-PR behavior still need live verification.
+
 ## Acceptance checklist
 
 - [ ] App permissions are minimum-required and repository installation is selected, not all-repos by default.
