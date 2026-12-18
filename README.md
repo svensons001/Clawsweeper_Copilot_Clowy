@@ -4,6 +4,8 @@
 
 This repository documents and tests a human-gated workflow connecting GitHub Issues, GitHub Copilot coding agent, and Clowy running in OpenClaw.
 
+The workflow is designed to be extensible beyond human-initiated steps: additional non-human actors and system-to-system interactions can be connected through explicit, event-driven interfaces and narrowly scoped permissions. Such integrations remain subject to the same approval, audit, and safety boundaries; extensibility does not mean they are already implemented or authorized by default.
+
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
 ## Components and agent roles
