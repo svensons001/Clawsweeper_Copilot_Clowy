@@ -6,22 +6,35 @@
 Continue evaluating a ClawSweeper + GitHub Copilot + Clowy workflow, recording verified steps and keeping implementation gated on evidence and scope.
 
 ### Checks performed
-- Connected to `clowy2brain` (`192.168.1.33`) over SSH as `brain` using batch mode and confirmed the hostname.
-- Searched `/home/brain` to depth 3 for ClawSweeper-named directories and Git working trees.
-- Searched running processes and Docker containers for ClawSweeper-related matches.
-- Listed matching system and user systemd services; checked common paths `/opt`, `/srv`, `/var/www`, `/home/brain/services`, `/home/brain/apps`, `/home/brain/src`, and checked likely unit-file locations.
+- Connected to the intended host over SSH using the configured account and confirmed its identity.
+- Searched likely home, service, and deployment locations for ClawSweeper files and Git working trees.
+- Checked running processes, containers, and system/user service units for ClawSweeper-related matches.
 
 ### Results
-- No ClawSweeper-named directory was found in the searched home-directory depth or common paths.
-- No ClawSweeper process, matching container, or matching system/user systemd unit was observed.
-- User units `clawclip-core.service` and `openclaw-gateway.service` were present and running; neither is identified as ClawSweeper.
-- Other repositories and OpenClaw-related containers exist on the host; they were not modified.
-
-### Limits
-This was a bounded, read-only discovery check, not a full filesystem/package audit or proof that ClawSweeper is absent elsewhere. No files, services, containers, GitHub workflows, secrets, or permissions were changed.
+- No ClawSweeper installation was found in the bounded paths and service checks.
+- Other repositories and OpenClaw-related services were not modified.
+- This was a bounded read-only check, not proof of absence from the entire host.
 
 ### Next steps
-1. If further discovery is useful, inspect package/service metadata and selected deployment locations read-only, without printing secrets.
-2. If no existing installation is found, identify the intended source and deployment path before installing anything.
-3. Verify Copilot entitlement and select a compatible, explicitly scoped pilot repository; the documented Copilot automation path is unavailable for public repositories.
-4. Log every meaningful check/change here and verify end-to-end before claiming the workflow is live.
+1. Select a low-risk pilot repository whose visibility and Copilot authorization support the chosen trigger.
+2. Verify Copilot entitlement and the exact supported dispatch method.
+3. Review least-privilege permissions, event filtering, duplicate suppression, audit logging, and human approval boundaries.
+
+## 2026-12-18 — ClawSweeper receiver and two-bot runbook
+
+### Verified work
+- Started the existing local ClawSweeper Worker behind its existing Cloudflare Tunnel route.
+- Kept webhook material outside Git and omitted all secret values from this log.
+- Verified local/public health GETs, signed ping acceptance (HTTP 202), and a GitHub `installation.created` delivery (HTTP 202).
+- Enabled the local Wrangler worker under user systemd with restart-on-failure and boot enablement.
+- Added [docs/clowy-two-bot-workflow.md](docs/clowy-two-bot-workflow.md), covering app setup, least privilege, receiver operations, verification, Copilot delegation boundaries, and recovery.
+
+### Limits / not done
+- The worker runs in local Wrangler development mode; this is not a production Cloudflare deployment, and scheduled triggers do not run automatically in that mode.
+- Copilot entitlement, repository authorization, and the full triage-to-PR flow remain unverified and are not enabled.
+- No private hostnames, network addresses, key paths, secrets, or raw chat are included.
+
+### Next steps
+1. Select and authorize a compatible pilot repository.
+2. Verify Copilot plan entitlement and supported dispatch path.
+3. Review and test an explicit human-approved issue-to-PR flow before enabling automation.
