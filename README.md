@@ -28,7 +28,7 @@ When a human with repository write access adds the `copilot-ready` label to an o
 3. `.github/workflows/copilot-dispatch-report.yml` waits for the Copilot bot to appear as an assignee. Once confirmed, it opens a **draft dispatch-receipt PR** with the issue and Actions run links.
 4. Copilot works on its own implementation PR separately. Humans review and merge implementation/report PRs; neither workflow merges or deploys.
 
-The dispatch receipt means **assignment was confirmed**, not that implementation is complete. If assignment cannot be confirmed, no receipt PR is created.
+The dispatch receipt means **assignment was confirmed**, not that implementation is complete. If assignment cannot be confirmed, no receipt PR is created. A failed Copilot assignment can be inspected in the repository's Actions run logs.
 
 ### Verified smoke test
 
