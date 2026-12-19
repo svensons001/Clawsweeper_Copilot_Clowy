@@ -1,41 +1,69 @@
 # ClawSweeper + Copilot + Clowy (OpenClaw)
 
-This public project log explores a safe workflow connecting ClawSweeper, GitHub Copilot, and Clowy running in OpenClaw.
+<p align="center"><img src="docs/assets/clawsweeper-logo.png" alt="ClawSweeper logo" width="120"></p>
+
+This repository documents and tests a human-gated workflow connecting GitHub Issues, GitHub Copilot coding agent, and Clowy running in OpenClaw.
+
+The workflow is designed to be extensible beyond human-initiated steps: additional non-human actors and system-to-system interactions can be connected through explicit, event-driven interfaces and narrowly scoped permissions. Such integrations remain subject to the same approval, audit, and safety boundaries; extensibility does not mean they are already implemented or authorized by default.
+
+**Rollout to other repositories:** [Step-by-step setup guide](docs/rollout-to-other-repositories.md)
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
-## Current status (2026-12-18)
+## Components and agent roles
 
-### Objective
-Detect repository errors, let Clowy triage evidence-backed findings, and route eligible, explicitly approved coding work to GitHub Copilot. Keep human review and merge control.
+- **ClawSweeper (local/offline service):** self-hosted review and maintenance bot. It ingests GitHub events and scheduled candidates, maintains review records, and applies policy gates. Model-backed review is proposal-only; GitHub writes happen only in a separate guarded lane.
+- **Clowy (OpenClaw):** coordinating assistant that reviews evidence, triages findings, and routes only human-approved, bounded work. Clowy does not replace ClawSweeper policy or authorize merges.
+- **GitHub Copilot coding agent:** optional implementation agent for an approved issue; its implementation PR is separate from the dispatch receipt and requires human review.
+- **Human maintainer:** owns approval, scope, review, and merge decisions.
 
-### Completed
-- Documented the intended flow: CI/error evidence → bounded Clowy triage → approved Copilot task → proposed pull request → human review/merge.
-- Reviewed ClawSweeper orchestration: it currently uses Codex for read-only review; deterministic project code controls authorization and apply operations. Copilot is not a native ClawSweeper review/coding engine.
-- Verified a local ClawSweeper webhook receiver behind a Cloudflare Tunnel. Local/public health checks, a signed ping, and a GitHub `installation.created` delivery returned successful responses (HTTP 202).
-- Enabled the local worker as a user systemd service with loopback binding, restart-on-failure, and boot enablement.
-- Added a credential-free runbook covering GitHub App setup, least privilege, tunnel/worker operation, verification, triage, Copilot delegation boundaries, and recovery.
-- Added the repository label `copilot-ready` as a proposed human-approval gate; it does not launch Copilot by itself.
-- Added a proposed GitHub Actions dispatch workflow for public repositories. It assigns an approved issue to Copilot through the issues API after checking the label, the approver's repository permission and assignment history.
+The local ClawSweeper webhook receiver, ClawSweeper review engine, Clowy, and GitHub Actions dispatch are distinct components. A successful signed webhook ping proves only receiver availability, not Copilot dispatch or implementation quality.
 
-### Not implemented / unverified
-- Copilot plan entitlement and per-repository authorization remain unverified.
-- This repository is public; GitHub documents Copilot Automations as available only for private/internal repositories, so the pilot may be ineligible. Repo-scoped automation list/create calls returned HTTP 404; no automation was created.
-- The GitHub Actions dispatch requires the repository secret `COPILOT_DISPATCH_TOKEN`, Copilot eligibility, and an end-to-end test. Until enabled and verified, the `copilot-ready` label has no proven execution effect. A failed Copilot assignment can be inspected in the repository's Actions run logs.
-- Copilot cloud-agent automation has plan and repository-visibility restrictions; verify eligibility and the supported creation surface before implementation.
-- The local Wrangler worker is not a production Cloudflare deployment; local scheduled triggers do not run automatically.
+## What the repository currently does
 
-## Operating principles
-- Report verified observations separately from proposals.
-- Never commit credentials, private keys, tokens, private source, or raw conversation data.
-- Keep repository scope least-privilege; do not install an App on all repositories by default.
-- Never claim automation is live until a real end-to-end test has verified it.
-- Preserve human approval, review, and merge control.
+When a human with repository write access adds the `copilot-ready` label to an open issue:
 
-## License and attribution
+1. `.github/workflows/copilot-dispatch.yml` validates the label event, human approver permission, issue state, and prior Copilot assignment.
+2. It assigns the issue to Copilot using the configured `COPILOT_DISPATCH_TOKEN`. Duplicate/replayed dispatches are skipped.
+3. `.github/workflows/copilot-dispatch-report.yml` waits for the Copilot bot to appear as an assignee. Once confirmed, it opens a **draft dispatch-receipt PR** with the issue and Actions run links.
+4. Copilot works on its own implementation PR separately. Humans review and merge implementation/report PRs; neither workflow merges or deploys.
 
-The original workflow and documentation in this repository are offered under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+The dispatch receipt means **assignment was confirmed**, not that implementation is complete. If assignment cannot be confirmed, no receipt PR is created. A failed Copilot assignment can be inspected in the repository's Actions run logs.
+
+### Verified smoke test
+
+- Issue [#9](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/issues/9) exercised the `copilot-ready` flow.
+- Copilot assignment was confirmed; the reporter automatically opened draft PR [#11](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/11).
+- Copilot's separate response PR [#10](https://github.com/svensons001/Clawsweeper_Copilot_Clowy/pull/10) was closed after confirming it contained no code changes.
+- The test requested no code, configuration, permission, or secret changes. The implementation and receipt PRs still require human review.
+
+## Per-repository setup required
+
+For **each repository** where this workflow will run:
+
+1. Install/authorize the Copilot coding agent for that repository and confirm the account has the required Copilot plan/entitlement.
+2. Add the Actions secret `COPILOT_DISPATCH_TOKEN` with an eligible user-bound GitHub token that can assign Copilot. Never commit or print its value.
+3. Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**. The report job requests only `contents: write`, `pull-requests: write`, and `issues: read`; it does not approve or merge.
+4. Keep both workflow files in `.github/workflows/` and ensure GitHub Actions are enabled.
+5. Create or retain the `copilot-ready` label. Only apply it to a clear, bounded issue that a maintainer has approved.
+
+Organization-level Actions policies may restrict these settings; an organization policy can override repository configuration. Verify the effective setting in the target repository. `COPILOT_DISPATCH_TOKEN` is separate from the automatically issued `GITHUB_TOKEN`.
+
+## Boundaries and limitations
+
+- The label is the human approval gate; labeling is an external side effect that starts Copilot work.
+- Dispatch/report workflows do not merge PRs, deploy, edit secrets, or grant permissions.
+- Receipt PRs contain only fixed status text and links; they do not copy arbitrary issue content.
+- Copilot's implementation PR is distinct from the receipt PR and requires its own review.
+- Clowy is not automatically watching every repository; any upstream ClawSweeper/Clowy intake or triage integration must be configured separately.
+- The local Wrangler webhook worker is a separate integration and is not a production Cloudflare deployment.
+
+## Security and attribution
+
+Never commit credentials, private keys, tokens, private source, or raw conversation data. Keep repository scope least-privilege. The original workflow and documentation are offered under [PolyForm Noncommercial License 1.0.0](LICENSE).
 
 Required Notice: Copyright (c) 2026 Sven Hotzkow.
 
-Third-party material remains under its own applicable terms. The license does not revoke permissions previously granted for earlier distributions.
+Third-party material remains under its own applicable terms.
+
+Made with [OpenClaw](https://openclaw.ai)
