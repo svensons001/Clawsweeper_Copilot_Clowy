@@ -10,6 +10,8 @@ The workflow is designed to be extensible beyond human-initiated steps: addition
 
 **Runbook:** [Clowy two-bot installation and operating workflow](docs/clowy-two-bot-workflow.md)
 
+**Local OpenClaw reviewer:** [Central PR reviewer using a local main-agent chat](docs/local-openclaw-pr-reviewer.md)
+
 ## Components and agent roles
 
 - **ClawSweeper (local/offline service):** self-hosted review and maintenance bot. It ingests GitHub events and scheduled candidates, maintains review records, and applies policy gates. Model-backed review is proposal-only; GitHub writes happen only in a separate guarded lane.
