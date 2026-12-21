@@ -67,3 +67,12 @@ Required Notice: Copyright (c) 2026 Sven Hotzkow.
 Third-party material remains under its own applicable terms.
 
 Made with [OpenClaw](https://openclaw.ai)
+
+## License
+
+Dual-licensed — choose either:
+
+- [PolyForm Noncommercial License 1.0.0](LICENSE) — free for noncommercial use; commercial use requires separate permission from the copyright holder.
+- [MIT License](LICENSE-MIT) — permissive alternative.
+
+Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
