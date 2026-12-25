@@ -62,7 +62,7 @@ Organization-level Actions policies may restrict these settings; an organization
 
 ## Security and attribution
 
-Never commit credentials, private keys, tokens, private source, or raw conversation data. Keep repository scope least-privilege. The original workflow and documentation are offered under [PolyForm Noncommercial License 1.0.0](LICENSE).
+MIT License - Copyright (c) 2026 Sven Hotzkow
 
 Required Notice: Copyright (c) 2026 Sven Hotzkow.
 
@@ -72,4 +72,4 @@ Made with [OpenClaw](https://openclaw.ai)
 
 ## Licensing
 
-Noncommercial use is permitted under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires a separate written license from Sven Hotzkow. See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) for how to request one; commercial use is not authorized until approval is confirmed in writing.
+MIT License - Copyright (c) 2026 Sven Hotzkow
